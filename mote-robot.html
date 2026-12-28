@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous Mote robot — Jonny Nguyen</title>
+<meta name="description" content="A small LiDAR robot that localizes, plans and drives itself through a timed rescue mission.">
+<meta property="og:title" content="Autonomous Mote robot — Jonny Nguyen">
+<meta property="og:description" content="A small LiDAR robot that localizes, plans and drives itself through a timed rescue mission.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonnynguyen566.github.io/mote-robot.html">
+<meta property="og:image" content="https://jonnynguyen566.github.io/assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231D4ED8%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EJN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.t{border-collapse:separate;border-spacing:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16181D; background: #F7F7F4; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DADAD3">
+<nav style="max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #16181D; text-decoration: none">jonnynguyen<span style="color: #1D4ED8">.ece</span></a>
+<a href="index.html" style="padding: 12px 0; font-size: 15px; font-weight: 600; text-decoration: none">← All projects</a>
+</nav>
+</header>
+
+<section>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 999 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #1D4ED8">ECE 4770 Foundations of Robotics, Cornell</p>
+<h1 style="margin: 0; max-width: 880px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em">Autonomous Mote Robot</h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #3B3F48">Over one semester, three of us took a small LiDAR robot from a box of parts to driving itself. We built up its kinematics, localization, path planning and control one homework at a time, then entered it in a timed rescue mission, where it tied for 26th of 97 entries on the class leaderboard.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; padding-top: 12px">
+<div><div style="font-size: 13px; color: #5A5E66">Team</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Joshua Kim, Parker Rho and me</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">When</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Fall 2026</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Tools</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Python, ROS, Foxglove, LiDAR</div></div>
+</div>
+</div>
+<img src="assets/mote_robot.jpg" alt="The Mote robot: a two-wheeled chassis with a LiDAR on top and a printed battery mount at the front" style="flex: 1 1 280px; max-width: 340px; width: 100%; min-width: 0; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; border: 1px solid #DADAD3; display: block">
+</div>
+</section>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Final mission: rescue Cathy</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The course ended with a timed run that brought everything together. Cathy, a hospital patient at O, has 90 seconds to live, and the doctor can’t reach her until 150. The robot starts beside her, drives through a walled arena to three rooms that each add to her life, and has to get back to her within 90 seconds.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The score is Cathy’s final life divided by the mission time. Once she is safe, only speed matters.</p>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_mission_run.jpg" src="assets/mission_run.mp4" aria-label="Video of the robot driving itself around the arena, visiting rooms A, B and C and returning to Cathy" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 1</span>&#160; One of our runs from start to finish: out to A, up to B, across to C and back to Cathy. This one took a little over 40 seconds and isn’t the run that set our best score. (No sound.)</figcaption>
+</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Our result</h3>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 320px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 34%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Run</th>
+<th scope="col" style="width: 22%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Time</th>
+<th scope="col" style="width: 18%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Score</th>
+<th scope="col" style="width: 26%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Class rank</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Best demo run, third attempt</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">About 29 s</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">5.13</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Tied 26th of 97</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Logged run we submitted</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">34.69 s</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">4.325</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Not ranked</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The leaderboard lists only scores, so the demo time is worked out from ours, assuming the same 150 seconds of life as the logged run.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">What we ran</h3>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 320px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 30%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Job</th>
+<th scope="col" style="width: 30%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Method</th>
+<th scope="col" style="width: 40%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Where it came from</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Localization</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">AMCL</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">ROS package</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Planning</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">A*</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Our planning homework</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Control</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Pure pursuit</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Our control homework</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">AMCL is ROS’s own particle filter. It uses more particles when the robot is unsure where it is and fewer once it knows.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/route.png" alt="Map of the arena with the route from O to A, B, C and back to O" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 2</span>&#160; Our route and what each room adds to Cathy’s life, drawn on the arena map from our waypoint file, with the path between waypoints filled in.</figcaption>
+</figure>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Choosing the route</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">A room counts when the center of the robot comes within 0.25 m of it. Visiting A, B and C once each brings Cathy to exactly the 150 seconds she needs, so we drove one loop, O–A–B–C–O, with an extra waypoint in the open space between B and C.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">As drawn here, that loop is about 8.5 m long. Even a nonstop run at our cruising speed of 0.5 m/s would take 17 seconds. The rest goes to turning, correcting and reaching each waypoint.</p>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">What happens during a run</h3>
+<ol style="margin: 0; padding-left: 22px; max-width: 700px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.6; color: #3B3F48">
+<li>AMCL matches LiDAR scans to the arena map to track where the robot is.</li>
+<li>For each waypoint, A* searches a roadmap of 200 sample points for the shortest path that stays clear of the walls.</li>
+<li>Pure pursuit steers toward a point farther along that path until the robot is within 0.12 m of the waypoint.</li>
+<li>The mission node logs every room the robot enters. If a leg fails, it plans again, up to twice.</li>
+</ol>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The course supplied the mission framework. We wrote the arrival check and the step that hands each planned path to the controller.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Tuning for speed</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The code took us about two hours and the tuning took three. We had been driving at 0.2 m/s for the control homework. For the mission we went two and a half times faster and raised the lookahead, which aims the robot farther along the path so it doesn’t chase every small error.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Pure pursuit gets twitchy as it closes in on its target, so near a waypoint it steers toward a point just beyond it. We pushed that point farther out, and left the slowdown option off so the robot held its speed into every stop.</p>
+</div>
+<div style="flex: 6 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 320px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 44%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Setting</th>
+<th scope="col" style="width: 30%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Control homework</th>
+<th scope="col" style="width: 26%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Final mission</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Cruising speed</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.2 m/s</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.5 m/s</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Lookahead distance</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.05 m</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.3 m</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Steering target past a waypoint</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.10 m</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.25 m</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Clearance from walls</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.1225 m</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.13 m</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Building the robot</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Mote is a small two-wheeled robot with a LiDAR on top. We assembled it, got it onto the campus network, brought up its ROS connection and drove it by teleop while watching the laser scan in Foxglove. Later we added the printed battery mount you can see on the front.</p>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/mote_lidar.jpg" alt="Foxglove 3D view of the robot model surrounded by LiDAR points tracing nearby walls" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 3</span>&#160; First live LiDAR scan, with the robot model in the middle.</figcaption>
+</figure>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Kinematics and odometry</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We derived the differential-drive equations and used them both ways: to turn a commanded velocity into wheel speeds, and to turn encoder readings back into motion.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/mote_kin.jpg" alt="Plots of commanded and measured linear and angular velocity" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 4</span>&#160; Commanded velocity (orange) against measured velocity (blue). The robot follows a few tenths of a second behind.</figcaption>
+</figure>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<pre style="margin: 0; max-width: 760px; box-sizing: border-box; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 4px; color: #16181D; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; overflow-x: auto">v  = (vr + vl) / 2      w  = (vr - vl) / b
+vr = v + b*w/2          vl = v - b*w/2
+
+wheel speed = 2*vr / d,  2*vl / d
+b = wheelbase, d = wheel diameter</pre>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Predicted wheel speeds matched the encoders closely, for example 6.27 rad/s predicted against 5.98 measured. The rest is motor lag, encoder steps and slip.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Trying to fool it</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Wheel odometry has no outside reference: it believes whatever the wheels say. We ran three tests to see how badly that goes, and it’s why the next step was localization.</p>
+</div>
+<div style="flex: 6 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 300px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 50%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">What we did</th>
+<th scope="col" style="width: 50%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">What odometry reported</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Held the robot in the air</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Driving steadily forward</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Held one wheel still</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Circling around the origin</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Let it push against a wall</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Still driving forward</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Localization</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">To follow a path, the robot has to know where it is on the map. We fixed the gyro first, then finished a particle filter that locates the robot from its LiDAR, and compared it with wheel odometry on the same drive.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 6 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Zeroing the gyro</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Sitting still, the gyro claimed the robot was turning at 0.11 rad/s. That is enough to spin the heading estimate a full circle in under a minute. We read the offset on each axis and subtracted it, which brought every reading to within about 0.003 rad/s of zero.</p>
+</div>
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 260px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 40%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Axis</th>
+<th scope="col" style="width: 60%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Offset we removed</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">x</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.0296 rad/s</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">y</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">−0.0986 rad/s</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">z</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0.110 rad/s</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/gyro_before.jpg" alt="Gyro readings before calibration, offset from zero on all three axes" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 5</span>&#160; Gyro at rest before calibration. The vertical scale is ±0.15 rad/s.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/gyro_after.jpg" alt="Gyro readings after calibration, centered on zero" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 6</span>&#160; After calibration. The scale is now ±0.005 rad/s.</figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Our particle filter</h3>
+<ol style="margin: 0; padding-left: 22px; max-width: 700px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.6; color: #3B3F48">
+<li>Start with 300 guesses of where the robot might be, called particles.</li>
+<li>When the wheels move, move every particle the same way, plus a little random noise.</li>
+<li>Score each particle: if the robot were there, how well would the LiDAR scan match the real one?</li>
+<li>Draw a new set of particles that favors the best scores, and repeat.</li>
+</ol>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We wrote steps 3 and 4. The sensor model compares up to 60 beams per scan and skips any that came back invalid. The resampler copies each particle in proportion to its score. The motion model and ROS node came with the course.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Why not just count wheel turns?</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We drove the same path once with wheel odometry alone and once with AMCL. They finished in completely different places.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Odometry adds up tiny errors from wheel slip, encoder noise and imperfect wheel measurements, and nothing ever corrects them. A particle filter checks itself against the walls on every scan, so its error stays bounded.</p>
+</div>
+</div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Our filter in the arena</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">In each clip, green dots are the real LiDAR scan and red dots are what the filter expects to see from its best guess. When the two line up with each other and with the walls, the robot knows where it is. None of the clips have sound.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_pf_good.jpg" src="assets/pf_good.mp4" aria-label="Screen recording of the particle filter given a good starting position, with both scans lined up on the map" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 7</span>&#160; A good starting guess. The blue arrow sets the pose, and the two scans line up with the walls.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_pf_bad.jpg" src="assets/pf_bad.mp4" aria-label="Screen recording of the particle filter given a wrong starting position, with the real scan off the walls" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 8</span>&#160; A bad starting guess. The filter settles in the wrong spot, and the real scan doesn’t fit the walls.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_pf_drive.jpg" src="assets/pf_drive.mp4" aria-label="Screen recording of the filter tracking the robot as it is driven from one room to another" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 9</span>&#160; Driving by joystick. The estimate loosens in the turns, then pulls back onto the walls.</figcaption>
+</figure>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Path planning</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We wrote two planners. A* searches a fixed roadmap and returns the best route on it. RRT grows a random tree toward the goal, so it can reach places a roadmap misses, but its paths wander. To see the trade-off, we built one map that A* wins and one that RRT wins.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/astar_maze_c.png" alt="A* path threading through a maze of one-cell corridors" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 10</span>&#160; A* wins in a maze. Its roadmap nodes fall inside the corridors, while RRT’s random samples rarely do.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/rrt_channel_c.png" alt="RRT tree finding its way through a narrow channel" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 11</span>&#160; RRT wins through a narrow channel that falls between A*’s lattice points.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/astar_dubins_c.png" alt="A* over a roadmap of Dubins curves around an obstacle" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 12</span>&#160; A* with Dubins curves, for a robot that can’t turn tighter than a set radius.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/rrt_shortcut_c.png" alt="An RRT path before and after shortcutting" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 13</span>&#160; Shortcutting an RRT path: skip any waypoint with a clear straight line past it.</figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/planner.png" alt="Foxglove view of the arena map with a straight-segment path and a smooth Dubins path" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 14</span>&#160; Both kinds of path planned on the real arena map: straight segments in blue, drivable curves in green.</figcaption>
+</figure>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/nopath.png" alt="Foxglove view of the arena map with a start and a goal but no path between them" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 15</span>&#160; A goal A* couldn’t reach. The way there needs a 180° turn in a tight passage, and no curve allowed by the turning radius fits.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Control</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">A planner only draws a line. Following it is the controller’s job, so we implemented three and tuned each one on the robot in the arena. The laptop in each clip shows the map, the reference path and the live tracking error. None of the clips have sound.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Pure pursuit</h3>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_pure_pursuit.jpg" src="assets/pure_pursuit.mp4" aria-label="Video of the robot following an RRT path with pure pursuit" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 16</span>&#160; Following an RRT path. The robot steers along an arc to a point a fixed distance ahead, with ω = 2vy / (x² + y²). Close to the goal, x and y shrink and that expression blows up, which explains the wobble at the end of a path.</figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Model predictive control</h3>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_mpc.jpg" src="assets/mpc.mp4" aria-label="Video of the robot steering around an obstacle with model predictive control" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 17</span>&#160; Following a line that runs through an obstacle. MPC simulates three steering angles over a 20-step horizon, adds 10,000 to the cost of any step that hits something, and drives the cheapest one, so it goes around.</figcaption>
+</figure>
+</div>
+</div>
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">PID control on a left turn and a wave</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_pid_left.jpg" src="assets/pid_left.mp4" aria-label="Video of the robot tracking a left turn with PID control" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 18</span>&#160; Left turn.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_pid_wave.jpg" src="assets/pid_wave.mp4" aria-label="Video of the robot tracking a wave path with PID control" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 19</span>&#160; Wave.</figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 4 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">One set of gains for both paths</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We settled on kp = 6, ki = 2 and kd = 6. The proportional term corrects the current error, the derivative term makes the robot turn in faster, and a little integral removes the steady offset that built up along the wave.</p>
+</div>
+<div style="flex: 7 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/mote_wave_err.jpg" alt="Foxglove plot of tracking error and cross-track error during the wave run" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 20</span>&#160; Tracking error (blue) and cross-track error (orange) on the wave, in meters. It starts about 0.1 m off the path, tightens to 0.07 m or less through the wave, and opens up again at the very end.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<nav aria-label="Projects" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #DADAD3; padding-top: 28px">
+<a href="sand-simulator.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">← Sand simulator</a>
+<a href="escape-room.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">Next: escape room →</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

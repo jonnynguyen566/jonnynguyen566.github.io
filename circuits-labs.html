@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuits labs — Jonny Nguyen</title>
+<meta name="description" content="Six circuits labs: DACs, an instrumentation amplifier, a boost converter and an audio decoder.">
+<meta property="og:title" content="Circuits labs — Jonny Nguyen">
+<meta property="og:description" content="Six circuits labs: DACs, an instrumentation amplifier, a boost converter and an audio decoder.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonnynguyen566.github.io/circuits-labs.html">
+<meta property="og:image" content="https://jonnynguyen566.github.io/assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231D4ED8%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EJN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.t{border-collapse:separate;border-spacing:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16181D; background: #F7F7F4; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DADAD3">
+<nav style="max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #16181D; text-decoration: none">jonnynguyen<span style="color: #1D4ED8">.ece</span></a>
+<a href="index.html" style="padding: 12px 0; font-size: 15px; font-weight: 600; text-decoration: none">← All projects</a>
+</nav>
+</header>
+
+<section>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #1D4ED8">ECE 2100 Introduction to Circuits, Cornell</p>
+<h1 style="margin: 0; max-width: 880px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em">Six Labs in Circuits</h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #3B3F48">A semester at the bench, from balancing a Wheatstone bridge to pulling a hidden word out of an audio signal.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; padding-top: 12px">
+<div><div style="font-size: 13px; color: #5A5E66">Lab partners</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Nathan Cunningham and Tanvi Saxena</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">When</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Spring 2026</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Tools</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Oscilloscope, signal generator, source meters, LTspice</div></div>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Finding a word hidden in noise</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Each team got an audio file that sounded like noise and had to find the word hidden inside. We built a receiver for it on one breadboard: three band-pass filters in a row to isolate the carrier, an op-amp buffer, a diode peak detector to recover the envelope, and an RC low-pass to clean it up before the speakers.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">It worked. We could make out the word on the speakers, though I’m keeping it to myself so I don’t spoil the lab for anyone taking the class.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_sec_photo1.jpg" alt="Breadboard with two op-amp chips, three blue trimmers and signal clips" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 1</span>&#160; The finished decoder. The blue trimmers tune each filter’s center frequency.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_bp1.jpg" alt="Plot of measured gain against frequency for the first filter stage, peaking near 19 kHz" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 2</span>&#160; Measured response of the first filter stage, peaking near our 19 kHz target.</figcaption>
+</figure>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Black boxes</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Each sealed box held three unknown parts, and we had to work out what they were without opening it. We solved two of them, including one rated hard.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">How we narrowed it down</h3>
+<ol style="margin: 0; padding-left: 22px; max-width: 700px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.6; color: #3B3F48">
+<li>Measure the DC resistance between every pair of terminals.</li>
+<li>Drive the box with a sine wave, sweep the frequency, and watch how the output’s size and phase change.</li>
+<li>When more than one circuit still fits, load the output with a known resistor and measure again.</li>
+</ol>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Each test rules out whole families of circuits, so the skill is in choosing the measurement that rules out the most.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_bb_scope.jpg" alt="Oscilloscope trace of input and output sine waves" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 3</span>&#160; One of the boxes on the scope: input in yellow, output in cyan.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Transients and a boost converter</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We timed how a capacitor charges to measure something you can’t probe directly, the signal generator’s own internal resistance. Then we added an inductor and watched the circuit ring.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_rc.jpg" alt="Oscilloscope trace of an RC charging curve with cursors" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 4</span>&#160; RC charging, with cursors marking one time constant.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_rlc.jpg" alt="Oscilloscope trace of an underdamped RLC step response" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 5</span>&#160; Ringing after a step, with the inductor added.</figcaption>
+</figure>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Stepping the voltage up</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We also built a boost converter around a MOSFET switching at 100 kHz and compared it with LTspice, both while it started up and once it settled. With the larger output capacitor, the average output we measured was within 1% of the simulation.</p>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_boost_ss.jpg" alt="Oscilloscope trace of the gate signal and the output voltage" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 6</span>&#160; Settled operation: gate signal in yellow, output in cyan.</figcaption>
+</figure>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_boost_start.jpg" alt="Oscilloscope trace of boost converter start-up above the matching LTspice simulation" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 7</span>&#160; Start-up, measured (top) and simulated in LTspice (bottom).</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Op amps and an instrumentation amplifier</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We built a three-op-amp instrumentation amplifier, which amplifies the difference between two inputs and rejects whatever they share. That is what you need to pick a small sensor signal out of a much larger interfering one.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Ours measured a differential gain of 168 and a common-mode gain of 0.077.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_ina_photo.jpg" alt="Breadboard with three UA741 op amps" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 8</span>&#160; The three-op-amp amplifier, built from UA741s.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_dm.jpg" alt="Oscilloscope trace of a small input and a large amplified output" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 9</span>&#160; Different signals on the inputs: the output (cyan) is a large copy of the difference.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_cm.jpg" alt="Oscilloscope trace of a common input and an almost flat output" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 10</span>&#160; The same signal on both inputs: the output stays almost flat.</figcaption>
+</figure>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Two digital-to-analog converters</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We built 5-bit DACs two ways and stepped each one through all 32 codes. The first used binary-weighted resistors. The second, which I built, was an R-2R ladder that needs only two resistor values. Plotting the error against an ideal DAC shows how much real resistor tolerances matter.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_dac_out.jpg" alt="Plot of the binary-weighted DAC output rising in steps from 0 to about 1 volt" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 11</span>&#160; Binary-weighted DAC output.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_dac_err.jpg" alt="Plot of voltage error against code, spiking at one code" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 12</span>&#160; Its error against ideal.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_dac2_out.png" alt="Plot of the R-2R ladder output rising in steps from 0 to about 0.5 volts" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 13</span>&#160; R-2R ladder output.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/c_dac2_err.png" alt="Plot of R-2R ladder error against code, climbing in the upper half" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 14</span>&#160; Its error against ideal.</figcaption>
+</figure>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Learning the bench</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The first lab was about getting comfortable with the multimeter, power supply and oscilloscope, and learning how far to trust each one.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Balancing a Wheatstone bridge</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We found unknown resistors by turning a potentiometer until the bridge read close to zero, then compared the result with a multimeter. Small resistances are harder to balance, because the same small error moves the bridge much more.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">An LED isn’t a resistor</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We ran an LED at three supply voltages and measured its voltage and current each time. The numbers made it clear that Ohm’s law with one fixed resistance doesn’t describe it.</p>
+</div>
+</div>
+</section>
+
+<nav aria-label="Projects" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #DADAD3; padding-top: 28px">
+<a href="escape-room.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">← Escape room</a>
+<a href="epo-board.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">Next: EPO board →</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Curse of the Camel — Jonny Nguyen</title>
+<meta name="description" content="A point-and-click escape room in OCaml with seven rooms and 24 puzzles.">
+<meta property="og:title" content="The Curse of the Camel — Jonny Nguyen">
+<meta property="og:description" content="A point-and-click escape room in OCaml with seven rooms and 24 puzzles.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonnynguyen566.github.io/escape-room.html">
+<meta property="og:image" content="https://jonnynguyen566.github.io/assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231D4ED8%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EJN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.t{border-collapse:separate;border-spacing:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16181D; background: #F7F7F4; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DADAD3">
+<nav style="max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #16181D; text-decoration: none">jonnynguyen<span style="color: #1D4ED8">.ece</span></a>
+<a href="index.html" style="padding: 12px 0; font-size: 15px; font-weight: 600; text-decoration: none">← All projects</a>
+</nav>
+</header>
+
+<section>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #1D4ED8">CS 3110 Data Structures and Functional Programming, Cornell</p>
+<h1 style="margin: 0; max-width: 880px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em">The Curse of the Camel: an Escape Room in OCaml</h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #3B3F48">A point-and-click escape room set inside an ancient Egyptian pyramid. Solve your way through seven rooms against the clock.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://www.youtube.com/watch?v=O1rWDhfge9c" target="_blank" style="padding: 14px 22px; color: #FFFFFF; background: #1D4ED8; font-size: 16px; font-weight: 600; border-radius: 8px; text-decoration: none">Watch the demo</a>
+<a href="https://github.com/jonnynguyen566/cs3110-team-project" target="_blank" style="padding: 13px 21px; color: #16181D; background: #FFFFFF; border: 1px solid #C9C9C1; font-size: 16px; font-weight: 600; border-radius: 8px; text-decoration: none">View on GitHub</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; padding-top: 12px">
+<div><div style="font-size: 13px; color: #5A5E66">My part</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Backend, testing and timer</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Team</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Sharon Chen, Rhea Agrawal, Arshdeep Kaur and me</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">When</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Fall 2025</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Tools</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">OCaml, Bogue, OUnit, Bisect</div></div>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/esc_title.jpg" alt="Title screen of The Curse of the Camel, an unrolled scroll between Egyptian columns" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 1</span>&#160; The title screen. The timer starts when you enter the first room.</figcaption>
+</figure>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">How it plays</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">You wake up in a tomb and move between rooms with the arrows. Clicking an object opens its puzzle, and a correct answer gives you a hint or a piece of a later answer. Puzzles range from camel trivia to working out what an OCaml expression evaluates to. You can always walk back, but the way forward stays shut until every puzzle in the room is solved.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/esc_puzzle.jpg" alt="A puzzle pop-up in the treasure room asking the player to count objects" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 2</span>&#160; A puzzle in the treasure room: count the objects to get the code.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/esc_room.jpg" alt="The final chamber with torches, a three-symbol panel and an hourglass" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 3</span>&#160; The final chamber, 4:32 into a run.</figcaption>
+</figure>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Seven rooms, 24 puzzles</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Each puzzle unlocks the next one in its room. These chains come straight from the game’s puzzle definitions.</p>
+</div>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 24px 20px">
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r1.jpg" alt="Game background of the tomb" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">1. Tomb</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Chest → casket</div></li>
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r2.jpg" alt="Game background of the dark corridor" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">2. Dark corridor</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Four hieroglyphs in order → lock</div></li>
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r3.jpg" alt="Game background of the stairway" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">3. Stairway</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Torch → spider → doorknob</div></li>
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r4.jpg" alt="Game background of the pottery room" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">4. Pottery room</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Scroll → three pots → chained pot</div></li>
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r5.jpg" alt="Game background of the treasure room" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">5. Treasure room</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Map → oil lamp → locked chest</div></li>
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r6.jpg" alt="Game background of the throne room" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">6. Throne room</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Plant → statue → throne</div></li>
+<li style="flex: 1 1 240px; min-width: 0; display: flex; flex-direction: column; gap: 8px"><img src="assets/esc_r7.jpg" alt="Game background of the final chamber" style="width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; display: block"><div style="font-size: 16px; font-weight: 600">7. Final chamber</div><div style="font-size: 14px; line-height: 1.5; color: #3B3F48">Hourglass → Horus → Sphinx</div></li>
+</ol>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">The backend</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">All of the rules live in a library that knows nothing about the graphics. The front end, written with the Bogue toolkit, only asks whether a puzzle or room is open. Every puzzle lists the puzzles it depends on, and the game state checks those lists each time something is solved.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<pre style="margin: 0; max-width: 760px; box-sizing: border-box; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 4px; color: #16181D; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; overflow-x: auto">let try_unlock solved_ids p =
+  match p.status with
+  | Locked -&gt;
+      if List.for_all
+           (fun dep -&gt; List.mem dep solved_ids)
+           p.deps
+      then p.status &lt;- Unlocked
+  | _ -&gt; ()</pre>
+</div>
+<div style="flex: 6 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 380px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 30%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Module</th>
+<th scope="col" style="width: 70%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Responsibility</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">puzzle.ml</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Dependencies, status and answer checking (“4” and “four” both count)</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">room.ml</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Whether a room is open, and whether everything in it is solved</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">game_state.ml</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">The current room, every solved puzzle and the timer</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">game_logic.ml</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Defines the 24 puzzles and seven rooms the interface uses</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">What I worked on</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<ul style="margin: 0; padding-left: 22px; max-width: 700px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.6; color: #3B3F48">
+<li>Built and debugged the backend that tracks puzzles, rooms and overall game state.</li>
+<li>Wrote tests with OUnit and measured them with Bisect until coverage passed 80%. They check that solving one puzzle unlocks the ones that depend on it, and that rooms open only when they should.</li>
+<li>Added the run timer with OCaml’s Unix library, including the final time on the ending screen.</li>
+<li>Worked with a teammate to move the interface onto the backend, so it no longer kept its own copy of the game state.</li>
+</ul>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Our original plan was four or five rooms and a text interface. The finished game has seven rooms, 24 puzzles, a timer, music and a full graphical interface.</p>
+</div>
+</div>
+
+</section>
+
+<nav aria-label="Projects" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #DADAD3; padding-top: 28px">
+<a href="mote-robot.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">← Mote robot</a>
+<a href="circuits-labs.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">Next: circuits labs →</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

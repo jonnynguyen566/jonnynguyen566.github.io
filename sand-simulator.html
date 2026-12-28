@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digital sand simulator — Jonny Nguyen</title>
+<meta name="description" content="Tilt-controlled LED sand on an 8x8 matrix, driven by an FRDM-KL46Z microcontroller.">
+<meta property="og:title" content="Digital sand simulator — Jonny Nguyen">
+<meta property="og:description" content="Tilt-controlled LED sand on an 8x8 matrix, driven by an FRDM-KL46Z microcontroller.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonnynguyen566.github.io/sand-simulator.html">
+<meta property="og:image" content="https://jonnynguyen566.github.io/assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231D4ED8%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EJN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.t{border-collapse:separate;border-spacing:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16181D; background: #F7F7F4; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DADAD3">
+<nav style="max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #16181D; text-decoration: none">jonnynguyen<span style="color: #1D4ED8">.ece</span></a>
+<a href="index.html" style="padding: 12px 0; font-size: 15px; font-weight: 600; text-decoration: none">← All projects</a>
+</nav>
+</header>
+
+<section>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #1D4ED8">ECE 3140 Embedded Systems, Cornell</p>
+<h1 style="margin: 0; max-width: 880px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em">Digital Sand Simulator</h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #3B3F48">Tilt the board and 25 lit grains fall, slide and pile up on an 8×8 LED matrix. It runs on an FRDM-KL46Z microcontroller, using the onboard accelerometer to sense gravity.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://www.youtube.com/watch?v=5rie71-CK8I" target="_blank" style="padding: 14px 22px; color: #FFFFFF; background: #1D4ED8; font-size: 16px; font-weight: 600; border-radius: 8px; text-decoration: none">Watch the full demo</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; padding-top: 12px">
+<div><div style="font-size: 13px; color: #5A5E66">My part</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Hardware and LED side</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Partner</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Michael Neiss, sensing and physics</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">When</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Spring 2026, three weeks</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Built with</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">C, FRDM-KL46Z, MMA8451Q, WS2812B</div></div>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; align-items: start">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_sand_earth.jpg" src="assets/sand_earth.mp4" aria-label="Video of the LED sand falling as the board is tilted in Earth mode" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 1</span>&#160; Earth mode: the sand falls toward whichever edge is lowest. (No sound.)</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_sand_lunar.jpg" src="assets/sand_lunar.mp4" aria-label="Video of the LED sand drifting in Lunar mode" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 2</span>&#160; Switching to Lunar mode: the sand turns purple and drifts more slowly.</figcaption>
+</figure>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 20px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/sand_tilt.jpg" alt="The LED matrix with lit pixels piled toward one side" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 3</span>&#160; Sand piled to one side after a tilt.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/sand_build.jpg" alt="The red FRDM-KL46Z board wired to a breadboard with a level shifter and a blue capacitor" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 4</span>&#160; The build: FRDM-KL46Z, level shifter and bulk capacitor.</figcaption>
+</figure>
+</div>
+</div>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">How it works</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The main loop reads the accelerometer over I2C, turns the tilt into one of eight gravity directions, moves the grains on an 8×8 grid and draws the result on the LEDs. One button switches between gravity modes and the other cuts power to the matrix.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Who did what</h3>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 320px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 74%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Part</th>
+<th scope="col" style="width: 26%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">By</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Circuit and wiring</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Me</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">LED matrix driver and frame buffer</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Me</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Power switch and buttons</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Me</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Accelerometer and gravity direction</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Michael</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Particle physics and gravity modes</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Michael</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Integration and testing</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Both of us</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/sand_arch.png" alt="Block diagram from the project plan: accelerometer to sensor processing, physics engine, frame buffer, WS2812B driver and LED matrix, with mode and power buttons feeding in" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 5</span>&#160; The block diagram from our project plan. The final build kept this structure.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">The circuit</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The microcontroller runs at 3.3 V and the matrix runs from its own 4.5 V supply, so the two need some help talking to each other. A level shifter lifts the data line, a series resistor damps ringing on it, and a bulk capacitor absorbs the current spikes when many LEDs change at once.</p>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/sand_schematic.png" alt="Hardware schematic: FRDM board, level shifter, series resistor, bulk capacitor, MOSFET and the WS2812B matrix" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 6</span>&#160; The hardware schematic. All of the grounds are tied together so the data and gate signals share a reference.</figcaption>
+</figure>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Driving the LEDs</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The 64 LEDs aren’t wired as a grid. They’re one long chain that snakes back and forth, so every odd row runs right to left. The driver keeps its frame buffer in chain order and converts each row and column into a position along the chain.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 6 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<pre style="margin: 0; max-width: 760px; box-sizing: border-box; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DADAD3; border-radius: 4px; color: #16181D; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.6; overflow-x: auto">uint8_t get_index(uint8_t row, uint8_t col){
+    if(row%2 == 0)  return row * GRID_COLS + col;
+    return row * GRID_COLS + (GRID_COLS - 1 - col);
+}</pre>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Each frame clears the buffer, writes the occupied cells in the current mode’s color, and sends all 64 LEDs in one burst. Interrupts are off during the burst, because WS2812B LEDs read their bits from pulse timing and a pause in the middle would corrupt the frame. The lowest-level routine that times each bit came with the course.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We checked the driver with test patterns: one lit pixel swept across the matrix, then updates to the full grid.</p>
+</div>
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<figure style="margin: 0; max-width: 440px; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/sand_serp.png" alt="Eight by eight grid of LED numbers from 0 to 63, connected in a line that snakes left to right and right to left" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 7</span>&#160; Where each LED sits along the chain, as computed by get_index.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Power and buttons</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">A logic-level MOSFET sits in the matrix’s ground path, so one GPIO pin can turn the whole display off.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Switching power cleanly</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Before cutting power, the firmware sends one blank frame. When power returns it waits 50 ms before redrawing, and the sand is still where you left it, because the grid lives in the microcontroller and not in the LEDs.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">One press, one event</h3>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Both buttons are falling-edge interrupts. The handler only sets a flag and the main loop does the work. To deal with switch bounce, the handler turns that button’s interrupt off after the first edge, and the main loop turns it back on once the button is released.</p>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">The physics</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">This was Michael’s half. On every update, a grain tries to move one cell along gravity. If that cell is taken it tries the two diagonals beside it, and if those are taken too it stays put. That is enough to make 25 grains slide off each other and settle into piles. The grid is swept starting from the “floor”, so no grain moves twice.</p>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 440px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 16%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Mode</th>
+<th scope="col" style="width: 20%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Sand color</th>
+<th scope="col" style="width: 64%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Behavior</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Earth</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Green-cyan</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Grains fall in the tilt direction, faster when the board is steeper</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Lunar</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Purple</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Same rules, but the grid updates less often, so sand drifts and settles slowly</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Orbit</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Amber</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Tilt is ignored. Grains shift opposite to the way the board is moved</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Testing</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">We tested one subsystem at a time, then the whole thing together, tilting the board and watching for grains that overlapped or disappeared.</p>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 560px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 20%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Subsystem</th>
+<th scope="col" style="width: 40%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Test</th>
+<th scope="col" style="width: 40%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Result</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">LED output</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Single-pixel sweep and full-grid updates</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Serpentine mapping correct, output stable</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Sensor</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Read WHO_AM_I over I2C</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0x1A returned, readings stable</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Gravity mapping</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Hold the board in each known orientation</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">All 8 directions correct, no jitter when flat</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Physics</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Tilt and let particles settle over long runs</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Stable piles, and the particle count never changes</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Modes</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Compare motion at the same tilt</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Lunar clearly slower than Earth</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Tilt response</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Tilt at different angles</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Steeper tilt moves the sand faster</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<nav aria-label="Projects" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #DADAD3; padding-top: 28px">
+<a href="multicore-processor.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">← Multicore processor</a>
+<a href="mote-robot.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">Next: Mote robot →</a>
+</nav>
+</main>
+</div>
+</body>
+</html>

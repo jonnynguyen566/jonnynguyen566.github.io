@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EPO control board — Jonny Nguyen</title>
+<meta name="description" content="A 12 V emergency power-off control PCB for the Cornell Hyperloop pod, from schematic to bench test.">
+<meta property="og:title" content="EPO control board — Jonny Nguyen">
+<meta property="og:description" content="A 12 V emergency power-off control PCB for the Cornell Hyperloop pod, from schematic to bench test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jonnynguyen566.github.io/epo-board.html">
+<meta property="og:image" content="https://jonnynguyen566.github.io/assets/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%231D4ED8%22/%3E%3Ctext%20x%3D%2216%22%20y%3D%2222%22%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%20text-anchor%3D%22middle%22%3EJN%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F7F4}
+a{color:#1D4ED8}a:hover{color:#1E3A8A}
+.t{border-collapse:separate;border-spacing:0}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16181D; background: #F7F7F4; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #DADAD3">
+<nav style="max-width: 1080px; margin: 0 auto; padding: 16px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 500; color: #16181D; text-decoration: none">jonnynguyen<span style="color: #1D4ED8">.ece</span></a>
+<a href="index.html" style="padding: 12px 0; font-size: 15px; font-weight: 600; text-decoration: none">← All projects</a>
+</nav>
+</header>
+
+<section>
+<div style="max-width: 1080px; margin: 0 auto; padding: 64px 24px 56px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-size: 15px; font-weight: 600; color: #1D4ED8">Cornell Hyperloop, power systems</p>
+<h1 style="margin: 0; max-width: 880px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4.2vw, 56px); line-height: 1.08; letter-spacing: -0.02em">Emergency Power-Off (EPO) Control Board</h1>
+<p style="margin: 0; max-width: 720px; font-size: 19px; line-height: 1.6; color: #3B3F48">A 12 V control PCB that sits between the pod’s start and stop commands and the relays that set its shutdown state. Losing power, losing the controller or tripping a fault always moves the system toward off.</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 16px 24px; padding-top: 12px">
+<div><div style="font-size: 13px; color: #5A5E66">Role</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Sole designer: schematic, layout, simulation and bring-up</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Status</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Rev. 1 built and bench tested</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">When</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">Fall 2026</div></div>
+<div><div style="font-size: 13px; color: #5A5E66">Tools</div><div style="font-size: 16px; line-height: 1.45; font-weight: 600">KiCad 9, LTspice, JLCPCB, Raspberry Pi 4</div></div>
+</div>
+</div>
+</section>
+
+<main style="max-width: 1080px; margin: 0 auto; padding: 0 24px 80px; display: flex; flex-direction: column; gap: 56px">
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/epo_3d.jpg" alt="3D render of the assembled EPO board with three MOSFETs, two relays, terminal blocks and the fuse holder" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 1</span>&#160; 3D render of the Rev. 1 board in KiCad.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/epo_layout.jpg" alt="KiCad layout showing front copper traces over the ground plane" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 2</span>&#160; Board layout. The bottom copper layer is one continuous ground plane.</figcaption>
+</figure>
+</div>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">The problem</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">A Hyperloop pod’s shutdown circuit has to fail safe. If the controller crashes, a wire comes loose or a thermal fault trips, the high-voltage system must drop out. It also must not switch itself back on when the fault clears: the European Hyperloop Week rules require a separate, deliberate action before the system can be re-enabled.</p>
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The EPO board handles the low-voltage control side of that chain. It turns Start, Stop and thermal-fault commands from a Raspberry Pi into relay logic that drives the external contactor coil. The pod’s physical shutdown buttons, master switches and interlocks stay in their own series chain that doesn’t depend on software.</p>
+</div>
+</div>
+
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Breadboard prototype</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">I proved the latch on a breadboard before laying out a board. The prototype had a separate NMOS channel for remote start, remote stop and thermistor shutdown, with the relays soldered to a protoboard and wired across.</p>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; align-items: start">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/epo_bench.jpg" alt="Early EPO prototype: a breadboard of MOSFET drivers wired to three blue relays on a red protoboard, with a green LED lit" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 3</span>&#160; The prototype on the bench, with the output LED lit.</figcaption>
+</figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<video controls muted loop playsinline preload="metadata" poster="assets/po_epo2.jpg" src="assets/epo_test.mp4" aria-label="Video of the breadboard EPO prototype being tested with switches" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #16181D; display: block"></video>
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 4</span>&#160; Testing the prototype by hand. The green LED shows the latched output as I start it and flip the shutdown switches. (No sound.)</figcaption>
+</figure>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Schematic</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The Pi’s 3.3 V outputs can’t drive a 12 V relay coil, so each command switches a MOSFET that sinks the coil’s current. Start fires one relay, and that relay turns on a second one that holds itself in.</p>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/epo_schematic.png" alt="KiCad schematic of the EPO board" style="width: 100%; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 5</span>&#160; Q1–Q3 are AO3400A low-side drivers. K1 is the start relay and K2 the latch. D1–D3 are flyback diodes, and D4, C1 and F1 protect the 12 V input.</figcaption>
+</figure>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">How the latch behaves</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Once started, the board stays on by itself until something tells it to stop. After that, it stays off until someone deliberately starts it again.</p>
+</div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<img src="assets/epo_timing.png" alt="Timing diagram of Enable, Start, Therm, K1, K2 and contactor signals through two start and shutdown cycles" style="width: 100%; padding: 20px; box-sizing: border-box; border: 1px solid #DADAD3; border-radius: 4px; background: #FFFFFF; display: block">
+<figcaption style="max-width: 760px; font-size: 14px; line-height: 1.55; color: #5A5E66"><span style="font-weight: 600; color: #16181D">Fig. 6</span>&#160; Signal sequence through two start and shutdown cycles, not to scale. Latching, both shutdown paths and the no-restart rule were all confirmed on the finished board.</figcaption>
+</figure>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 5 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Step by step</h3>
+<ol style="margin: 0; padding-left: 22px; max-width: 700px; display: flex; flex-direction: column; gap: 8px; font-size: 17px; line-height: 1.6; color: #3B3F48">
+<li>With Enable high, a Start pulse energizes K1.</li>
+<li>K2 latches and holds the contactor on after Start goes low.</li>
+<li>Enable goes low. Q2 opens the return path and the latch drops.</li>
+<li>Enable comes back, and the output stays off.</li>
+<li>Only a new Start pulse brings the output back.</li>
+<li>Therm goes high. Q1 pulls Q2’s gate low, so the output drops even though Enable is still high.</li>
+</ol>
+</div>
+<div style="flex: 6 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Controller header, J3</h3>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 440px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 9%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Pin</th>
+<th scope="col" style="width: 21%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Signal</th>
+<th scope="col" style="width: 22%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Logic</th>
+<th scope="col" style="width: 48%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">What it does</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">1</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Therm</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Active high</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Turns on Q1, which forces the Q2 gate low</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">2</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Stop / Enable</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">High = run</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Drives Q2, the return for the latch and contactor coil</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">3</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">GND</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">0 V</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Shared by the Pi, the MOSFET sources and the ground plane</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">4</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Start</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">High pulse</td><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Turns on Q3 to energize K1 and set the latch</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Design decisions</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">The rule behind all of them: anything that goes unpowered, unplugged or undefined should leave the output off.</p>
+</div>
+</div>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 560px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 28%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Choice</th>
+<th scope="col" style="width: 72%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Why</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">AO3400A instead of the IRLZ44N</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">My first pick, the IRLZ44N, isn’t specified for a 3.3 V gate. The AO3400A is rated at 48 mΩ max with 2.5 V on the gate, so a Pi GPIO can switch the relay coils directly.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Gates that default to off</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Each gate has a 220 Ω series resistor and a 4.7 kΩ pull-down. A Pi that is booting, unplugged or floating can’t turn a relay on.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Latch in relays, not code</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Two SRD-12VDC-SL-C relays hold the run state, so staying on never depends on software running.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">A physical stop in series</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">SW1 cuts the 12 V control rail directly, whatever the Pi is doing.</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Transient protection</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">A P6KE18A TVS (15.3 V standoff) and a 100 nF X7R capacitor sit across the input. 1N4007 diodes absorb the coils’ flyback.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">Bench results</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">I ran the control circuit in LTspice, had JLCPCB fabricate and assemble the two-layer FR-4 board, and hand-installed the fuse holder and controller header. Then I tested Rev. 1 with a Raspberry Pi 4 and an external contactor.</p>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Voltages</h3>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 300px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 62%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Measured at</th>
+<th scope="col" style="width: 38%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Voltage</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Supply</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">10.69 V</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Raspberry Pi GPIO high / low</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">3.27 V / 0 V</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">K1 start relay coil</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">10.39 V</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">K2 latching relay coil</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">10.36 V</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">External contactor coil</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">10.27 V</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<h3 style="margin: 0; font-size: 19px; line-height: 1.35; color: #16181D">Functional tests</h3>
+<div style="overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 300px; font-size: 15px; line-height: 1.5">
+<thead><tr>
+<th scope="col" style="width: 70%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Test</th>
+<th scope="col" style="width: 30%; text-align: left; vertical-align: bottom; padding: 8px 16px 8px 0; border-bottom: 1px solid #16181D; font-size: 14px; font-weight: 600; color: #16181D">Result</th>
+</tr></thead>
+<tbody>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Self-latching in hardware</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Passed</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Shutdown through Enable</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Passed</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Shutdown through Therm fault</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Passed</td></tr>
+<tr><th scope="row" style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; font-weight: 600; color: #16181D">Stays off when Enable returns without Start</th><td style="text-align: left; vertical-align: top; padding: 10px 16px 10px 0; border-bottom: 1px solid #DADAD3; color: #3B3F48">Passed</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 32px; border-top: 1px solid #DADAD3; padding-top: 36px">
+<div style="display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-start">
+<h2 style="margin: 0; flex: 1 1 280px; min-width: 0; font-family: 'Space Grotesk', sans-serif; font-size: 30px; line-height: 1.2; color: #16181D">What’s next</h2>
+<div style="flex: 999 1 560px; max-width: 740px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; max-width: 720px; font-size: 17px; line-height: 1.7; color: #3B3F48">Rev. 1 passed its functional tests, and so far nothing calls for a Rev. 2. Three things are still open before the board goes into the pod: a cleaner coil-current measurement, because the multimeter’s own voltage drop disturbed the first one, the final Start pulse width, and the fuse rating.</p>
+</div>
+</div>
+
+</section>
+
+<nav aria-label="Projects" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; border-top: 1px solid #DADAD3; padding-top: 28px">
+<a href="index.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">← All projects</a>
+<a href="multicore-processor.html" style="padding: 12px 0; font-size: 16px; font-weight: 600">Next: multicore processor →</a>
+</nav>
+</main>
+</div>
+</body>
+</html>
